@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
   <title>For Tanisha — My Pasandida Stree 💖</title>
   <style>
     :root {
@@ -18,6 +18,7 @@
       height: 100%;
       width: 100%;
       overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
     body {
       background: radial-gradient(circle at 30% 30%, #53116b, #120021 70%);
@@ -25,41 +26,43 @@
       color: #fff;
       display: flex;
       justify-content: center;
-      padding: 20px;
+      padding: 5vw;
+      box-sizing: border-box;
     }
     .wrapper {
       width: 100%;
       max-width: 800px;
       background: rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 20px 24px;
+      border-radius: 24px;
+      padding: 5vw;
       box-shadow: 0 0 30px rgba(255, 170, 212, 0.25);
       overflow-y: auto;
       max-height: 95vh;
       position: relative;
+      -webkit-overflow-scrolling: touch;
     }
     h1 {
       text-align: center;
-      font-size: 1.8rem;
-      margin-bottom: 6px;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      margin-bottom: 8px;
       background: linear-gradient(90deg, var(--accent), #ffd0ea);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 0.5px;
-      line-height: 1.2;
     }
     h3 {
       text-align: center;
       color: var(--muted);
       font-weight: 400;
       margin-bottom: 20px;
-      font-size: 0.95rem;
+      font-size: clamp(0.85rem, 2.5vw, 1rem);
     }
     .poem {
-      line-height: 1.6;
-      font-size: 1rem;
+      line-height: 1.7;
+      font-size: clamp(0.95rem, 2.7vw, 1.1rem);
       color: #fff;
       text-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+      word-break: break-word;
     }
     .quote {
       display: block;
@@ -77,7 +80,7 @@
       margin-top: 20px;
       text-align: right;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: clamp(0.8rem, 2.5vw, 1rem);
     }
     .sparkles span {
       position: absolute;
@@ -103,13 +106,13 @@
     }
     #music-control {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      top: 4vw;
+      right: 4vw;
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 50%;
-      width: 50px;
-      height: 50px;
+      width: 55px;
+      height: 55px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -118,22 +121,21 @@
       font-size: 24px;
       box-shadow: 0 0 10px rgba(255, 170, 212, 0.4);
       transition: all 0.3s ease;
-      z-index: 10;
+      z-index: 20;
+      user-select: none;
+      -webkit-user-select: none;
     }
     #music-control:hover {
       background: rgba(255, 255, 255, 0.25);
       transform: scale(1.1);
     }
-    @media (max-width: 600px) {
-      .wrapper { padding: 18px; max-height: 90vh; }
-      h1 { font-size: 1.4rem; }
-      .poem { font-size: 0.95rem; }
-      #music-control { width: 42px; height: 42px; font-size: 20px; }
+    @media (hover: none) and (pointer: coarse) {
+      #music-control:hover { transform: none; }
     }
   </style>
 </head>
 <body>
-  <audio id="bg-music" src="music.mp3" autoplay loop></audio>
+  <audio id="bg-music" src="music.mp3" autoplay loop playsinline></audio>
 
   <div class="wrapper">
     <div class="heart-bg"></div>
@@ -183,42 +185,41 @@
     const music = document.getElementById('bg-music');
     const control = document.getElementById('music-control');
     let playing = true;
-    music.volume = 0;
 
-    // Smooth fade-in effect
+    music.volume = 1;
+
     const fadeIn = setInterval(() => {
-      if (music.volume < 0.5) {
-        music.volume += 0.01;
+      if (music.volume < 1) {
+        music.volume += 0.02;
       } else {
         clearInterval(fadeIn);
       }
     }, 100);
 
-    // Smooth fade-out function
     const fadeOut = (callback) => {
       const fade = setInterval(() => {
-        if (music.volume > 0.01) {
-          music.volume -= 0.02;
+        if (music.volume > 0.05) {
+          music.volume -= 0.05;
         } else {
           clearInterval(fade);
           music.pause();
           music.volume = 0;
           if (callback) callback();
         }
-      }, 100);
+      }, 80);
     };
 
-    // Play/Pause with fade transitions
-    control.addEventListener('click', () => {
+    control.addEventListener('touchstart', toggleMusic, { passive: true });
+    control.addEventListener('click', toggleMusic);
+
+    function toggleMusic() {
       if (playing) {
-        fadeOut(() => {
-          control.textContent = '▶️';
-        });
+        fadeOut(() => { control.textContent = '▶️'; });
       } else {
         music.play();
         const fadeInAgain = setInterval(() => {
-          if (music.volume < 0.5) {
-            music.volume += 0.01;
+          if (music.volume < 1) {
+            music.volume += 0.02;
           } else {
             clearInterval(fadeInAgain);
           }
@@ -226,9 +227,8 @@
         control.textContent = '⏸️';
       }
       playing = !playing;
-    });
+    }
 
-    // Fade out on page unload
     window.addEventListener('beforeunload', () => fadeOut());
   </script>
 </body>
