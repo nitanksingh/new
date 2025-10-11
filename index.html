@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Tanisha — My Pasandida Stree 💖</title>
+  <style>
+    :root {
+      --bg1: #160029;
+      --bg2: #33005a;
+      --accent: #ffaad4;
+      --soft: #fff3f8;
+      --muted: #c7b8d9;
+      font-family: 'Poppins', sans-serif;
+    }
+    html, body {
+      margin: 0;
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      background: radial-gradient(circle at 30% 30%, #53116b, #120021 70%);
+      background-attachment: fixed;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: 0 0 30px rgba(255, 170, 212, 0.25);
+      overflow-y: auto;
+      max-height: 95vh;
+      position: relative;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, var(--accent), #ffd0ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+    }
+    h3 {
+      text-align: center;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .poem {
+      line-height: 1.6;
+      font-size: 1rem;
+      color: #fff;
+      text-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+    }
+    .quote {
+      display: block;
+      margin: 18px 0;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+      text-align: center;
+    }
+    .highlight {
+      color: var(--soft);
+      font-weight: 600;
+    }
+    .signature {
+      margin-top: 20px;
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .sparkles span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      animation: float 10s linear infinite;
+    }
+    .sparkles span:nth-child(1) { width: 8px; height: 8px; left: 10%; top: 20%; animation-delay: 0s; }
+    .sparkles span:nth-child(2) { width: 10px; height: 10px; left: 85%; top: 30%; animation-delay: 2s; }
+    .sparkles span:nth-child(3) { width: 14px; height: 14px; left: 40%; top: 80%; animation-delay: 4s; }
+    .sparkles span:nth-child(4) { width: 6px; height: 6px; left: 70%; top: 10%; animation-delay: 6s; }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-15px) scale(1.2); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    }
+    .heart-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://cdn.pixabay.com/photo/2021/01/06/07/26/hearts-5893085_1280.png') center/cover no-repeat;
+      opacity: 0.04;
+      z-index: -1;
+    }
+    #music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff;
+      font-size: 24px;
+      box-shadow: 0 0 10px rgba(255, 170, 212, 0.4);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    #music-control:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.1);
+    }
+    @media (max-width: 600px) {
+      .wrapper { padding: 18px; max-height: 90vh; }
+      h1 { font-size: 1.4rem; }
+      .poem { font-size: 0.95rem; }
+      #music-control { width: 42px; height: 42px; font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bg-music" src="music.mp3" autoplay loop></audio>
+
+  <div class="wrapper">
+    <div class="heart-bg"></div>
+    <div class="sparkles">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <h1>For Tanisha — My Pasandida Stree 💫</h1>
+    <h3>A letter from Nitank — written in silence, meant to be felt.</h3>
+
+    <div class="poem">
+      Sometimes I think... if we ever meet,<br>
+      what will I even say to you?<br>
+      There are a thousand words inside me,<br>
+      but when I imagine you in front of me,<br>
+      I know my silence would speak louder than anything I could ever say.<br><br>
+
+      <span class="quote">“Sochoon ke milni te bolaanga ki,<br>
+      teri taan gallaan che shaayari…”</span>
+      Even your words sound like poetry, <span class="highlight">Tanisha</span> —<br>
+      every sentence, every smile, every glance,<br>
+      feels like a verse written by the universe itself.<br><br>
+
+      <span class="quote">“Vekhegi mainu te sochegi kya tu,<br>
+      mitti da banda main, tu taan pari…”</span>
+      When you look at me, I wonder what you’ll think.<br>
+      I’m just a man made of dust,<br>
+      and you — you’re the angel my heart mistook for a dream.<br><br>
+
+      <span class="quote">“Ishqe di galiyon ch khoya e dil ve,<br>
+      aas lagaaye ke jaaye tu mil ve…”</span>
+      My heart is lost in the streets of love,<br>
+      still holding onto one fragile hope —<br>
+      that maybe someday our paths will cross,<br>
+      and I’ll finally tell you what my silence has been carrying all along.<br><br>
+
+      <span class="highlight">Tanisha</span>, some bonds aren’t written in words — they’re felt in every heartbeat.<br>
+      What I write for you isn’t poetry, it’s a quiet prayer wearing words.<br>
+      You’re not just someone I admire — you’re the reason I’ve learned how deeply a heart can feel.
+    </div>
+
+    <div class="signature">— Nitank 🌙</div>
+  </div>
+
+  <div id="music-control">⏸️</div>
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const control = document.getElementById('music-control');
+    let playing = true;
+    music.volume = 0;
+
+    // Smooth fade-in effect
+    const fadeIn = setInterval(() => {
+      if (music.volume < 0.5) {
+        music.volume += 0.01;
+      } else {
+        clearInterval(fadeIn);
+      }
+    }, 100);
+
+    // Smooth fade-out function
+    const fadeOut = (callback) => {
+      const fade = setInterval(() => {
+        if (music.volume > 0.01) {
+          music.volume -= 0.02;
+        } else {
+          clearInterval(fade);
+          music.pause();
+          music.volume = 0;
+          if (callback) callback();
+        }
+      }, 100);
+    };
+
+    // Play/Pause with fade transitions
+    control.addEventListener('click', () => {
+      if (playing) {
+        fadeOut(() => {
+          control.textContent = '▶️';
+        });
+      } else {
+        music.play();
+        const fadeInAgain = setInterval(() => {
+          if (music.volume < 0.5) {
+            music.volume += 0.01;
+          } else {
+            clearInterval(fadeInAgain);
+          }
+        }, 100);
+        control.textContent = '⏸️';
+      }
+      playing = !playing;
+    });
+
+    // Fade out on page unload
+    window.addEventListener('beforeunload', () => fadeOut());
+  </script>
+</body>
+</html>
